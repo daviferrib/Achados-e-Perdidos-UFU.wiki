@@ -3,14 +3,18 @@ Esta página apresenta as histórias de usuário do projeto, os requisitos não 
 ## Histórias do projeto
 
 ### SCRUM-5: Ajustes iniciais do projeto
-História da Sprint 1, dedicada a preparar o projeto: criação do repositório, escolha das tecnologias e configuração inicial do front-end e do back-end.
+História da Sprint 1, dedicada a preparar o projeto antes do desenvolvimento das funcionalidades.
 
-- SCRUM-19: inicializar Vue.js, Vue Router e Axios
-- SCRUM-20: inicializar Django, DRF e configurar o CORS
+- SCRUM-6: criação do repositório no GitHub
+- SCRUM-7: definição da linguagem e das tecnologias (banco de dados, frameworks)
+- SCRUM-8: definição final do sistema
+- SCRUM-9: escrita e organização das histórias no backlog
 
 ### SCRUM-10: Cadastro e login com e-mail UFU
 "Como usuário comum, quero me cadastrar e fazer login com meu e-mail UFU."
 
+- SCRUM-19: inicializar Vue.js, Vue Router e Axios
+- SCRUM-20: inicializar Django, DRF e configurar o CORS
 - SCRUM-21: criar modelo customizado de Usuário e endpoint de registro (POST) com a regra de validação (@ufu.br)
 - SCRUM-22: desenvolver o componente visual do formulário de cadastro, com validação local de e-mail e integração com o endpoint do Django
 
@@ -19,7 +23,10 @@ O cadastro aceita somente e-mails do domínio `ufu.br`, incluindo subdomínios c
 ### SCRUM-11: Cadastrar objeto encontrado
 "Como usuário comum, quero cadastrar um objeto sem dono que encontrei."
 
-- SCRUM-27 a SCRUM-30: subtarefas da história.
+- SCRUM-27: ajustar o modelo Item para permitir objetos achados (sem dono)
+- SCRUM-28: adaptar o endpoint de cadastro
+- SCRUM-29: criar a interface do formulário "Achei um objeto", com os campos correspondentes ao banco
+- SCRUM-30: conectar o formulário à API e tratar erros
 
 O cadastro usa o mesmo formulário do objeto perdido, aberto pelo botão "Encontrei um objeto".
 
@@ -42,7 +49,12 @@ O cadastro usa o mesmo formulário do objeto perdido, aberto pelo botão "Encont
 ### SCRUM-14: Filtrar objetos por categoria
 "Como usuário comum, quero filtrar objetos por categoria."
 
-A página inicial tem um seletor de categoria, e a API aceita o filtro `GET /api/items/?category=<id>`. Quando a categoria escolhida não tem objetos, o sistema mostra uma mensagem própria com um atalho para ver todas as categorias.
+- SCRUM-43: instalar e configurar o pacote django-filter e ajustar o endpoint `GET /api/items/` para aceitar parâmetros de busca na URL
+- SCRUM-44: buscar as categorias (`GET /api/categories/`) ao carregar a tela, para preencher as opções do filtro
+- SCRUM-45: desenvolver o componente visual de filtros na página inicial
+- SCRUM-46: refatorar a chamada de listagem para observar os filtros e buscar a lista de novo quando o usuário mudar a opção
+
+A página inicial tem um seletor de categoria, e a API aceita o filtro `GET /api/items/?category=<id>`. Quando a categoria escolhida não tem objetos, o sistema mostra uma mensagem própria com um atalho para ver todas as categorias. Na implementação, o filtro foi feito direto na view do Django, sem o pacote django-filter previsto na SCRUM-43, porque havia apenas um parâmetro de busca.
 
 ### SCRUM-15: Comunicar-se com o dono de um objeto que encontrei
 "Como usuário comum, quero me comunicar com o dono de um objeto que encontrei."
@@ -65,9 +77,12 @@ As histórias SCRUM-15 e SCRUM-16 usam o mesmo chat: há um chat por objeto e po
 ### SCRUM-17: Marcar um objeto como devolvido
 "Como usuário comum, quero marcar um cadastro de objeto que perdi ou encontrei como devolvido."
 
+- SCRUM-47: criar o endpoint que altera a situação do objeto para `RESOLVED`, com permissão apenas para quem o cadastrou
+- SCRUM-48: ajustar a listagem (`GET /api/items/`) para que os objetos devolvidos não poluam a tela inicial
+- SCRUM-49: botão "Marcar como devolvido", exibido apenas quando o usuário logado é quem cadastrou o objeto
 - SCRUM-50: integração do botão com o endpoint via Axios; em caso de sucesso, o botão some e a etiqueta de devolvido aparece
 
-O botão "Marcar como devolvido" aparece apenas para quem cadastrou o objeto e enquanto ele estiver em aberto. A ação pede confirmação, não pode ser desfeita e exibe o selo "Devolvido" no cartão.
+O botão "Marcar como devolvido" aparece apenas para quem cadastrou o objeto e enquanto ele estiver em aberto. A ação pede confirmação, não pode ser desfeita e exibe o selo "Devolvido" no cartão. Os objetos devolvidos continuam na lista, identificados pelo selo, em vez de serem escondidos como previa a SCRUM-48.
 
 ### SCRUM-18: Receber notificação de objeto parecido
 "Como usuário comum, quero receber uma notificação se um objeto parecido com o que perdi for encontrado."
@@ -75,6 +90,8 @@ O botão "Marcar como devolvido" aparece apenas para quem cadastrou o objeto e e
 - SCRUM-51: modelar e criar a tabela `Notification` no SQLite, com o usuário notificado e o objeto relacionado
 - SCRUM-52: criar a notificação para o dono de um objeto perdido quando for cadastrado um objeto encontrado parecido
 - SCRUM-53: serializer e endpoints no DRF, com `GET /api/notifications/` listando apenas as notificações do usuário logado, das mais recentes para as mais antigas
+- SCRUM-54: ícone de sino na barra de navegação com o contador de notificações não lidas
+- SCRUM-55: integração da interface com os endpoints via Axios, buscando as notificações quando o usuário está autenticado
 
 Dois objetos são considerados parecidos quando estão em aberto, pertencem à mesma categoria, foram cadastrados por usuários diferentes, o objeto foi encontrado na mesma data da perda ou depois dela, e os textos têm palavras em comum (pelo menos uma no título ou duas somando título e descrição). Os avisos aparecem no sino do cabeçalho e na tela de Notificações.
 
