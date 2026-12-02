@@ -5,7 +5,7 @@
 <h1 align="center">Achados e Perdidos UFU</h1>
 
 <p align="center">
-  Relatório final do projeto da disciplina de Projeto e Desenvolvimento de Software (PDS)
+  Relatório final do projeto da disciplina de Processo de Desenvolvimento de Software (PDS), do Bacharelado em Sistemas de Informação da UFU
 </p>
 
 ## Descrição do sistema
