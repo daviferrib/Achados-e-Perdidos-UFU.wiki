@@ -13,11 +13,11 @@ As duas partes trocam dados em JSON por HTTP. A única exceção é o cadastro d
 <p align="center"><em>Figura 1. Visão geral da arquitetura.</em></p>
 
 ```mermaid
-flowchart LR
+flowchart TB
     U(["Usuário"]) --> B
 
     subgraph B["Navegador: front-end Vue 3"]
-        direction TB
+        direction LR
         V["Views e componentes"] --> S["Stores Pinia<br/>(sessão e notificações)"]
         V --> AX["Cliente Axios<br/>(token JWT)"]
         S --> AX
@@ -26,7 +26,7 @@ flowchart LR
     AX -- "HTTP + JSON<br/>Authorization: Bearer token" --> API
 
     subgraph SRV["Servidor: back-end Django"]
-        direction TB
+        direction LR
         API["Rotas /api/"] --> VW["Views e ViewSets (DRF)"]
         VW --> SE["Serializers<br/>(validação)"]
         VW --> MT["Regra de objeto parecido<br/>(matching.py)"]
@@ -211,7 +211,6 @@ O diagrama de classes mostra os models do Django, que correspondem às tabelas d
 
 ```mermaid
 classDiagram
-    direction LR
 
     class User {
         +email : EmailField (único)
