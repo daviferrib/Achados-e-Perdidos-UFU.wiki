@@ -1,4 +1,4 @@
-> Página em construção. Por enquanto, apenas a seção Metodologia está concluída.
+> Página em construção. Faltam as seções Equipe e papéis e Backlog inicial e backlog final.
 
 ## Metodologia
 
@@ -27,11 +27,59 @@ _Papel de cada integrante. Um deles é o Product Owner (PO)._
 
 ## Números do projeto
 
-_Quantidade de sprints, data do kick-off, cerimônias realizadas e gráficos de burndown._
+| Item | Valor |
+|---|---|
+| Kick-off (workshop de requisitos) | 26/10 |
+| Total de sprints | 4 |
+| Histórias no backlog | 10 |
+| Subtarefas | 41 |
+| Pontos entregues | 74 (11 na Sprint 2, 29 na Sprint 3 e 34 na Sprint 4) |
+
+| Sprint | Período | Planning | Review |
+|---|---|---|---|
+| Sprint 1 | 28/10 a 02/11 | — | — |
+| Sprint 2 | 04/11 a 11/11 | 03/11 | 12/11 |
+| Sprint 3 | 14/11 a 22/11 | 13/11 | 23/11 |
+| Sprint 4 | 25/11 a 29/11 | 24/11 | 30/11 |
+
+**Cerimônias.** O projeto começou com o workshop de requisitos, que serviu de kick-off. A partir da Sprint 2, cada sprint teve uma reunião de planning, em que a equipe escolheu as histórias, quebrou cada uma em subtarefas e estimou os pontos, e uma review no fim, em que o sistema foi mostrado funcionando com as histórias entregues. Cada planning e cada review foi registrada em vídeo.
+
+### Gráficos de burndown
+
+Os gráficos mostram, dia a dia, quantas histórias ainda faltavam concluir na sprint (linha vermelha), comparadas ao ritmo ideal (linha cinza).
+
+![Burndown da Sprint 1](images/burndown-sprint-1.jpg)
+<p align="center"><em>Figura 1. Burndown da Sprint 1.</em></p>
+
+A Sprint 1 foi de preparação do projeto e teve um problema de registro no Jira, por isso o gráfico não mostra a evolução das tarefas.
+
+![Burndown da Sprint 2](images/burndown-sprint-2.jpg)
+<p align="center"><em>Figura 2. Burndown da Sprint 2.</em></p>
+
+Na Sprint 2, a primeira história foi concluída em 09/11 e as outras duas no dia da review.
+
+![Burndown da Sprint 3](images/burndown-sprint-3.jpg)
+<p align="center"><em>Figura 3. Burndown da Sprint 3.</em></p>
+
+Na Sprint 3, as três histórias foram concluídas juntas, um dia antes do fim previsto.
+
+![Burndown da Sprint 4](images/burndown-sprint-4.jpg)
+<p align="center"><em>Figura 4. Burndown da Sprint 4.</em></p>
+
+Na Sprint 4, as três histórias foram concluídas no dia da review.
+
+Nas três sprints de desenvolvimento, a linha vermelha fica reta por vários dias e cai de uma vez no fim. Isso acontece porque o gráfico conta histórias, e uma história só é marcada como concluída quando todas as suas subtarefas terminam. Também mostra que a equipe tendeu a concentrar as entregas no fim de cada sprint.
+
+### Velocidade
+
+![Pontos planejados e entregues por sprint](images/velocidade.jpg)
+<p align="center"><em>Figura 5. Pontos planejados (cinza) e entregues (verde) em cada sprint.</em></p>
+
+Em todas as sprints, a equipe entregou exatamente os pontos que planejou. A quantidade de pontos cresceu de uma sprint para a outra (11, 29 e 34), com média de 18,5 pontos por sprint, contando a Sprint 1, que não teve pontos.
 
 ## Transbordos
 
-_Tarefas que passaram de uma sprint para a seguinte e por quê._
+Não houve transbordo de histórias: todas as histórias planejadas para uma sprint foram concluídas dentro dela, e os pontos entregues foram iguais aos planejados em todas as sprints (Figura 5). Nas Sprints 2 e 4, a conclusão no Jira ficou para o dia da review, logo depois do fim previsto, mas antes do início da sprint seguinte.
 
 ## Backlog inicial e backlog final
 
