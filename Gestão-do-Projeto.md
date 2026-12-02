@@ -1,4 +1,4 @@
-> Página em construção. Faltam as seções Equipe e papéis e Backlog inicial e backlog final.
+> Página em construção. Falta a seção Backlog inicial e backlog final.
 
 ## Metodologia
 
@@ -23,7 +23,16 @@ A ordem das sprints seguiu as dependências entre as funcionalidades. Primeiro f
 
 ## Equipe e papéis
 
-_Papel de cada integrante. Um deles é o Product Owner (PO)._
+A equipe teve seis integrantes:
+
+| Integrante | Papel | Responsabilidades |
+|---|---|---|
+| Davi Ferreira | Product Owner (PO) | Representar as necessidades do produto e priorizar o backlog |
+| Hugo Vieira | Documentação e apresentações | Gravação dos vídeos de planning e review de cada sprint, organização do repositório no GitHub, relatório na wiki e apresentação final |
+| Giovanni Pereira | Desenvolvedor | Desenvolvimento das histórias das sprints |
+| Leonardo Henrique | Desenvolvedor | Desenvolvimento das histórias das sprints |
+| Marco Túlio | Desenvolvedor | Desenvolvimento das histórias das sprints |
+| Maycon Fernandes | Desenvolvedor | Desenvolvimento das histórias das sprints |
 
 ## Números do projeto
 
