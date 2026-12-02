@@ -95,19 +95,27 @@ O botão "Marcar como devolvido" aparece apenas para quem cadastrou o objeto e e
 
 Dois objetos são considerados parecidos quando estão em aberto, pertencem à mesma categoria, foram cadastrados por usuários diferentes, o objeto foi encontrado na mesma data da perda ou depois dela, e os textos têm palavras em comum (pelo menos uma no título ou duas somando título e descrição). Os avisos aparecem no sino do cabeçalho e na tela de Notificações.
 
+## Regras de negócio
+
+- **RN01.** Só pessoas com e-mail da UFU (ufu.br, incluindo subdomínios como discente.ufu.br) podem criar conta.
+- **RN02.** O objeto fica registrado no nome de quem o cadastrou e começa sempre "em aberto".
+- **RN03.** A data em que o objeto foi perdido ou encontrado não pode ser futura.
+- **RN04.** Só quem cadastrou o objeto pode marcá-lo como devolvido. Essa ação não pode ser desfeita.
+- **RN05.** Um aviso de objeto parecido só é gerado entre um perdido e um encontrado em aberto, da mesma categoria, de pessoas diferentes, com o encontro na data da perda ou depois, e com palavras em comum nos textos. Cada par gera no máximo um aviso, enviado a quem perdeu.
+- **RN06.** Cada usuário vê apenas os próprios avisos.
+- **RN07.** Ninguém pode abrir chat sobre o próprio objeto. Existe um único chat por objeto e por pessoa interessada, sempre com quem cadastrou o objeto.
+- **RN08.** Só os dois participantes de um chat podem ler e enviar mensagens nele.
+
 ## Requisitos não funcionais
 
 **Segurança e privacidade**
-- Apenas e-mails da UFU são aceitos no cadastro.
 - A senha deve ter pelo menos 8 caracteres, com letra maiúscula, letra minúscula e número.
 - A autenticação usa JWT, com renovação automática do token de acesso. Todas as rotas da API, exceto cadastro, login e renovação do token, exigem usuário autenticado.
 - O e-mail dos usuários não é exibido no chat nem na lista de objetos.
-- Somente quem cadastrou um objeto pode marcá-lo como devolvido, e somente os dois participantes de um chat podem ler e enviar mensagens nele.
-- O dono do objeto e a situação (em aberto ou devolvido) são definidos pelo servidor, e não pelo formulário enviado pelo usuário.
+- As regras de negócio são verificadas no servidor, e não só nas telas.
 
 **Validação de dados**
 - Título com até 120 caracteres, local com até 150 e descrição com até 1000.
-- A data em que o objeto foi perdido ou encontrado não pode estar no futuro.
 - A foto é opcional, deve ser uma imagem e ter no máximo 5 MB.
 - As mensagens do chat não podem ser vazias e têm no máximo 1000 caracteres.
 
