@@ -1,5 +1,3 @@
-> Página em construção. Falta a seção Backlog inicial e backlog final.
-
 ## Metodologia
 
 O projeto foi desenvolvido com o Scrum, adaptado à rotina de uma equipe de estudantes. O trabalho foi dividido em quatro sprints, e a cada sprint a equipe entregou uma parte do sistema funcionando.
@@ -92,4 +90,16 @@ Não houve transbordo de histórias: todas as histórias planejadas para uma spr
 
 ## Backlog inicial e backlog final
 
-_Comparação entre o que foi planejado e o que foi entregue._
+O backlog inicial, montado na Sprint 1, tinha nove histórias a fazer, de SCRUM-10 a SCRUM-18. A história SCRUM-5, de preparação do projeto, foi trabalhada na própria Sprint 1 e por isso não aparece na lista.
+
+![Backlog inicial](images/backlog-inicial.jpg)
+<p align="center"><em>Figura 6. Backlog inicial no Jira.</em></p>
+
+Ao final da Sprint 4, o backlog ficou vazio: todas as histórias foram desenvolvidas e concluídas.
+
+![Backlog final](images/backlog-final.png)
+<p align="center"><em>Figura 7. Backlog final no Jira.</em></p>
+
+O que foi planejado foi totalmente executado: nenhuma história foi cortada, adiada ou adicionada no meio do projeto. Houve apenas ajustes em duas subtarefas, que foram feitas de forma diferente da prevista sem mudar o resultado das histórias:
+- **SCRUM-43:** o filtro por categoria foi feito direto na API, sem o pacote django-filter, porque havia apenas um critério de busca.
+- **SCRUM-48:** os objetos devolvidos continuam aparecendo na lista, identificados pelo selo "Devolvido", em vez de serem escondidos.
